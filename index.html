@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Tebak Budaya Tulang Bawang - LKS 2026</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Preload script untuk menghindari FOUC -->
+    <style>
+        .screen { display: none; }
+        .screen.active { display: block; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Toast Container untuk notifikasi -->
+    <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+    
+    <div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center py-4">
+        <div class="game-wrapper">
+            
+            <!-- WELCOME SCREEN -->
+            <div id="welcomeScreen" class="screen active">
+                <div class="text-center">
+                    <div class="mb-4 welcome-icon">
+                        <img src="assets/images/siger.png"  height="100px">
+                    </div>
+                    <h1 class="display-4 fw-bold mb-3">TEBAK BUDAYA</h1>
+                    <h2 class="h4 text-primary mb-4">Tulang Bawang</h2>
+                    <p class="lead mb-5">Uji pengetahuanmu tentang kekayaan budaya Tulang Bawang!</p>
+                    
+                    <div class="d-grid gap-3 col-md-8 mx-auto">
+                        <button id="startGameBtn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>Mulai Game
+                        </button>
+                        <button id="highscoreBtn" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-trophy me-2"></i>Lihat Skor Tertinggi
+                        </button>
+                    </div>
+                    
+                    <div class="mt-5 text-muted">
+                        <small><i class="fas fa-info-circle me-1"></i> 5 Soal · 15 Detik per Soal · 3 Petunjuk</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GAME SCREEN -->
+            <div id="gameScreen" class="screen">
+                <!-- Header -->
+                <div class="game-header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="score-badge">
+                            <i class="fas fa-star text-warning me-1"></i>
+                            <span id="score">0</span>
+                        </div>
+                        <div class="question-badge">
+                            <span id="currentQuestion">1</span>/<span id="totalQuestions">5</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Timer Progress Bar -->
+                    <div class="timer-container mt-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span><i class="far fa-clock me-1"></i>Waktu</span>
+                            <span id="timerDisplay">15s</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div id="timerBar" class="progress-bar bg-success" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Content -->
+                <div class="game-content text-center">
+                    <!-- Image Placeholder -->
+                    <div class="image-container mb-4">
+                        <div id="questionImage" class="placeholder-image">
+                            <i class="fas fa-user-circle fa-6x text-secondary"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Clue Box -->
+                    <div id="clueBox" class="clue-box bg-light p-3 rounded mb-4">
+                        <p id="clueText" class="mb-0 fst-italic">Memuat petunjuk...</p>
+                    </div>
+                    
+                    <!-- Options -->
+                    <div id="optionsContainer" class="options-grid mb-4">
+                        <!-- Options akan diisi JavaScript -->
+                    </div>
+                    
+                    <!-- Clue Indicator -->
+                    <div class="clue-indicator">
+                        <small class="text-muted">
+                            <i class="fas fa-lightbulb me-1"></i>
+                            Petunjuk <span id="currentClue">1</span>/3
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GAME OVER SCREEN -->
+            <div id="gameOverScreen" class="screen">
+                <div class="text-center">
+                    <div class="mb-4">
+                        <i id="gameOverIcon" class="fas fa-trophy fa-4x text-warning"></i>
+                    </div>
+                    <h2 id="gameOverMessage" class="h2 mb-3">Game Over!</h2>
+                    <p class="lead mb-4">Skor Akhir Kamu</p>
+                    <div class="display-1 fw-bold text-primary mb-4" id="finalScore">0</div>
+                    
+                    <div class="mb-4">
+                        <label for="playerName" class="form-label">Masukkan Nama Kamu</label>
+                        <input type="text" id="playerName" class="form-control form-control-lg text-center" 
+                               placeholder="Nama" maxlength="20" autocomplete="off">
+                    </div>
+                    
+                    <div class="d-grid gap-3">
+                        <button id="saveScoreBtn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save me-2"></i>Simpan Skor
+                        </button>
+                        <button id="playAgainBtn" class="btn btn-outline-primary">
+                            <i class="fas fa-redo me-2"></i>Main Lagi
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HIGHSCORE SCREEN -->
+            <div id="highscoreScreen" class="screen">
+                <div class="text-center">
+                    <h2 class="h2 mb-4">
+                        <i class="fas fa-trophy text-warning me-2"></i>
+                        Skor Tertinggi
+                    </h2>
+                    
+                    <div id="highscoreList" class="list-group mb-4">
+                        <!-- Akan diisi JavaScript -->
+                    </div>
+                    
+                    <button id="backToMenuBtn" class="btn btn-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Kembali ke Menu
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle dengan Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts urutannya penting! -->
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Inisialisasi manual jika diperlukan -->
+    <script>
+        // Fallback inisialisasi jika app.js gagal
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof TebakBudayaApp === 'undefined') {
+                console.error('TebakBudayaApp tidak ditemukan!');
+            } else {
+                console.log('✅ TebakBudayaApp siap dijalankan');
+            }
+        });
+    </script>
+</body>
+</html>

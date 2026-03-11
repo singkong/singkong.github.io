@@ -1,0 +1,185 @@
+/* ===== TABLET (768px - 992px) ===== */
+@media (max-width: 992px) {
+    .game-wrapper {
+        max-width: 90%;
+        min-height: 500px;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .image-container {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* ===== MOBILE (576px - 768px) ===== */
+@media (max-width: 768px) {
+    .game-wrapper {
+        max-width: 95%;
+        min-height: 450px;
+    }
+    
+    .screen {
+        padding: 1.5rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .h2 {
+        font-size: 1.5rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+    
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .option-btn {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+    
+    .image-container {
+        width: 120px;
+        height: 120px;
+    }
+    
+    #clueText {
+        font-size: 1rem;
+    }
+}
+
+/* ===== SMALL MOBILE (< 576px) ===== */
+@media (max-width: 576px) {
+    .game-wrapper {
+        border-radius: 0;
+        min-height: 100vh;
+    }
+    
+    .screen {
+        padding: 1rem;
+    }
+    
+    .display-4 {
+        font-size: 1.75rem;
+    }
+    
+    .game-header {
+        padding: 0.75rem;
+    }
+    
+    .score-badge, .question-badge {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .image-container {
+        width: 100px;
+        height: 100px;
+    }
+    
+    #playerName {
+        font-size: 1rem;
+        padding: 0.5rem;
+    }
+}
+
+/* ===== LANDSCAPE MODE ===== */
+@media (max-height: 600px) and (orientation: landscape) {
+    .game-wrapper {
+        min-height: auto;
+    }
+    
+    .screen {
+        padding: 1rem;
+    }
+    
+    .image-container {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .mb-4 {
+        margin-bottom: 0.75rem !important;
+    }
+    
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===== HIGH RESOLUTION ===== */
+@media (min-width: 1200px) {
+    .game-wrapper {
+        max-width: 700px;
+    }
+    
+    .display-4 {
+        font-size: 3rem;
+    }
+    
+    .option-btn {
+        font-size: 1.1rem;
+        padding: 1.25rem;
+    }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light: #2d2d2d;
+        --dark: #f5f5f5;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        color: #f5f5f5;
+    }
+    
+    .game-wrapper {
+        background: #333;
+    }
+    
+    .clue-box {
+        background: #404040 !important;
+        color: #f5f5f5;
+    }
+    
+    .option-btn {
+        background: #404040;
+        color: #f5f5f5;
+        border-color: #555;
+    }
+    
+    .list-group-item {
+        background: #404040;
+        color: #f5f5f5;
+        border-color: #555;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .game-wrapper {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .btn, .option-btn {
+        display: none;
+    }
+}
